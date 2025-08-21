@@ -1,0 +1,41 @@
+README.md
+
+# Text→Animated Video Platform — Starter Repo
+
+This starter scaffold includes:
+- **Frontend**: Minimal Next.js app (App Router) that can call the API.
+- **Backend**: FastAPI app with endpoints skeleton for project/script/plan/generate.
+- **Worker**: Celery worker skeleton for Director planning and shot generation.
+- **Adapters**: Placeholder provider adapter interface.
+- **Docker Compose**: Compose to run backend + redis + worker locally.
+
+## Quickstart (local)
+Requirements: Python 3.10+, Node 18+, Docker (optional)
+
+1. Backend
+   ```bash
+   cd backend
+   python -m venv .venv
+   source .venv/bin/activate
+   pip install -r requirements.txt
+   uvicorn app.main:app --reload --port 8000
+   ```
+
+2. Frontend
+   ```bash
+   cd frontend
+   npm install
+   npm run dev
+   ```
+
+3. Worker (in separate terminal)
+   ```bash
+   cd backend
+   source .venv/bin/activate
+   celery -A worker.tasks.celery_app worker --loglevel=info
+   ```
+
+Or use `docker-compose up --build` to run the backend + redis + worker.
+
+This is a minimal scaffold to jump-start development. Replace adapters with real provider integrations.
+
